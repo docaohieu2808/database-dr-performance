@@ -1,6 +1,6 @@
 # Patroni HA image: official PostgreSQL 18 image + Patroni (etcd3 DCS) + pgBackRest.
 # Build: docker build -t patroni-pg18:local ./patroni
-FROM postgres:18
+FROM postgres:19
 
 ARG PATRONI_VERSION=4.1.5
 
