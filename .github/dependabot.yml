@@ -1,44 +1,59 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: pip
-    directory: /performance-chaos
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /postgresql/patroni
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /postgresql/pitr
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /postgresql/l-max-custom-extension
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /postgresql/pgbouncer
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /postgresql
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /redis
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /mongodb
-    schedule:
-      interval: weekly
-    ignore:
-      - dependency-name: mongo-express   # tag scheme is irregular; pinned on purpose
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: pip
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: pip
+  directory: /performance-chaos
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /postgresql/patroni
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /postgresql/pitr
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /postgresql/l-max-custom-extension
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /postgresql/pgbouncer
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /postgresql
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /redis
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /mongodb
+  ignore:
+  - dependency-name: mongo-express
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
