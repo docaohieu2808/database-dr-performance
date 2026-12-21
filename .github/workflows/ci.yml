@@ -13,8 +13,6 @@ name: ci
 on:
   push:
   pull_request:
-  schedule:
-    - cron: "41 2 * * 1"   # Mondays 02:41 UTC = 09:41 Asia/Saigon
   workflow_dispatch:
 
 permissions:
