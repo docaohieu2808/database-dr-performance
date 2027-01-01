@@ -6,7 +6,7 @@ name: redis-basic
 
 services:
   redis:
-    image: ${REDIS_IMAGE:-redis:8.10-alpine}
+    image: ${REDIS_IMAGE:-redis:8.12-alpine}
     container_name: redis-basic
     restart: unless-stopped
     ports:
